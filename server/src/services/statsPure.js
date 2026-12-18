@@ -245,6 +245,7 @@ function evaluateJobsFlakiness(jobs) {
       failCount,
       flakinessScore,
       rerunFlipCommits: flippedCommits.size,
+      recentOutcomes: recentConclusions,
       isFlaky,
       reasons,
     });

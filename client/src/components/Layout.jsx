@@ -30,7 +30,11 @@ export default function Layout({
   }, [theme]);
 
   const initials = (user?.email || 'AD').slice(0, 2).toUpperCase();
-  const isDetail = location.pathname.startsWith('/runs/');
+  const path = location.pathname;
+  const isDashboard = path === '/';
+  const isRuns = path === '/runs' || path.startsWith('/runs/');
+  const isFlaky = path === '/flaky';
+  const isInsights = path === '/insights';
 
   return (
     <div className="app-shell">
@@ -54,19 +58,19 @@ export default function Layout({
           </div>
 
           <nav className="nav-list" aria-label="Main navigation">
-            <Link to="/" className={`nav-item ${!isDetail ? 'active' : ''}`}>
+            <Link to="/" className={`nav-item ${isDashboard ? 'active' : ''}`}>
               <span className="nav-item-left">
                 <LayoutDashboard size={16} className="nav-icon" aria-hidden="true" />
                 <span className="sidebar-label">Dashboard</span>
               </span>
             </Link>
-            <Link to="/#recent-runs" className={`nav-item ${isDetail ? 'active' : ''}`}>
+            <Link to="/runs" className={`nav-item ${isRuns ? 'active' : ''}`}>
               <span className="nav-item-left">
                 <PlayCircle size={16} className="nav-icon" aria-hidden="true" />
                 <span className="sidebar-label">Runs</span>
               </span>
             </Link>
-            <Link to="/#flaky-jobs" className="nav-item">
+            <Link to="/flaky" className={`nav-item ${isFlaky ? 'active' : ''}`}>
               <span className="nav-item-left">
                 <AlertTriangle size={16} className="nav-icon" aria-hidden="true" />
                 <span className="sidebar-label">Flaky Jobs</span>
@@ -75,7 +79,7 @@ export default function Layout({
                 <span className="pill pill-warning tabular sidebar-label">{flakyCount}</span>
               )}
             </Link>
-            <Link to="/#insights" className="nav-item">
+            <Link to="/insights" className={`nav-item ${isInsights ? 'active' : ''}`}>
               <span className="nav-item-left">
                 <Sparkles size={16} className="nav-icon" aria-hidden="true" />
                 <span className="sidebar-label">Insights</span>

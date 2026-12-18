@@ -3,6 +3,9 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
+import RunsPage from './pages/RunsPage';
+import FlakyJobsPage from './pages/FlakyJobsPage';
+import InsightsPage from './pages/InsightsPage';
 import RunDetailPage from './pages/RunDetailPage';
 
 export default function App() {
@@ -16,6 +19,30 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <DashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/runs"
+            element={
+              <ProtectedRoute>
+                <RunsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/flaky"
+            element={
+              <ProtectedRoute>
+                <FlakyJobsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/insights"
+            element={
+              <ProtectedRoute>
+                <InsightsPage />
               </ProtectedRoute>
             }
           />

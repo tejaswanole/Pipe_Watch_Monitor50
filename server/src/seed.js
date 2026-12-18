@@ -67,7 +67,7 @@ async function seed() {
     { id: 910003, wf: 'Demo CI Pipeline', branch: 'main', sha: 'sha-1003', conclusion: 'failure', attempt: 1, hours: 72, dur: 41000 },
     { id: 910004, wf: 'Demo CI Pipeline', branch: 'main', sha: 'sha-1004', conclusion: 'success', attempt: 1, hours: 70, dur: 38500 },
     { id: 910005, wf: 'Demo CI Pipeline', branch: 'main', sha: 'sha-1005', conclusion: 'failure', attempt: 1, hours: 48, dur: 40500 },
-    { id: 910006, wf: 'Demo CI Pipeline', branch: 'main', sha: 'sha-1006', conclusion: 'success', attempt: 1, hours: 47, dur: 43000 },
+    { id: 910006, wf: 'Demo CI Pipeline', branch: 'main', sha: 'sha-1006', conclusion: 'success', attempt: 1, hours: 47, dur: 41200 },
     { id: 910007, wf: 'Demo CI Pipeline', branch: 'feat/auth', sha: 'sha-1007', conclusion: 'success', attempt: 1, hours: 24, dur: 39500 },
     { id: 910008, wf: 'Demo CI Pipeline', branch: 'main', sha: 'sha-1008', conclusion: 'success', attempt: 1, hours: 6, dur: 185000 },
     // Nightly E2E workflow
