@@ -7,37 +7,52 @@ function notFound(req, _res, next) {
 function errorHandler(err, _req, res, _next) {
   if (err instanceof ApiError) {
     return res.status(err.statusCode).json({
-      error: err.message,
-      ...(err.details !== undefined ? { details: err.details } : {}),
+      success: false,
+      message: err.message,
+      ...(err.details !== undefined ? { errors: err.details } : {}),
     });
   }
 
   if (err.name === 'ZodError') {
-    const details = (err.issues || []).map((issue) => ({
+    const errors = (err.issues || []).map((issue) => ({
       path: issue.path.join('.'),
       message: issue.message,
     }));
     return res.status(400).json({
-      error: 'Validation failed',
-      details,
+      success: false,
+      message: 'Validation failed',
+      errors,
     });
   }
 
   if (err.type === 'entity.parse.failed') {
-    return res.status(400).json({ error: 'Invalid JSON payload' });
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid JSON payload',
+    });
   }
 
   if (err.name === 'CastError') {
-    return res.status(400).json({ error: `Invalid ${err.path}: ${err.value}` });
+    return res.status(400).json({
+      success: false,
+      message: `Invalid ${err.path}: ${err.value}`,
+    });
   }
 
   if (err.name === 'ValidationError') {
-    const details = Object.values(err.errors || {}).map((e) => e.message);
-    return res.status(400).json({ error: 'Database validation failed', details });
+    const errors = Object.values(err.errors || {}).map((e) => e.message);
+    return res.status(400).json({
+      success: false,
+      message: 'Database validation failed',
+      errors,
+    });
   }
 
   if (err.code === 11000) {
-    return res.status(409).json({ error: 'Duplicate resource conflict' });
+    return res.status(409).json({
+      success: false,
+      message: 'Duplicate resource conflict',
+    });
   }
 
   const statusCode = err.statusCode || err.status || 500;
@@ -46,7 +61,10 @@ function errorHandler(err, _req, res, _next) {
       ? 'Internal server error'
       : err.message || 'Internal server error';
 
-  return res.status(statusCode).json({ error: message });
+  return res.status(statusCode).json({
+    success: false,
+    message,
+  });
 }
 
 module.exports = { notFound, errorHandler };

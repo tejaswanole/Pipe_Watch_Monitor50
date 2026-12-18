@@ -19,7 +19,6 @@ const workflowRunPayloadSchema = z.object({
     status: z.enum(RUN_STATUSES),
     conclusion: z.string().nullable().optional(),
     run_attempt: z.number().optional(),
-    run_number: z.number().optional(),
     html_url: z.string().optional(),
     run_started_at: z.string().nullable().optional(),
     created_at: z.string().optional(),
@@ -28,10 +27,12 @@ const workflowRunPayloadSchema = z.object({
 });
 
 const stepSchema = z.object({
+  number: z.number(),
   name: z.string(),
   status: z.string().nullable().optional(),
   conclusion: z.string().nullable().optional(),
-  number: z.number(),
+  started_at: z.string().nullable().optional(),
+  completed_at: z.string().nullable().optional(),
 });
 
 const workflowJobPayloadSchema = z.object({
@@ -40,8 +41,11 @@ const workflowJobPayloadSchema = z.object({
   workflow_job: z.object({
     id: z.number(),
     run_id: z.number(),
+    workflow_name: z.string().nullable().optional(),
     name: z.string().min(1),
     head_sha: z.string().nullable().optional(),
+    head_branch: z.string().nullable().optional(),
+    run_attempt: z.number().optional(),
     status: z.enum(RUN_STATUSES),
     conclusion: z.string().nullable().optional(),
     started_at: z.string().nullable().optional(),

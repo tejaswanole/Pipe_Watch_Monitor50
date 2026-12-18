@@ -7,10 +7,10 @@ const runSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
-    repo: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Repo',
+    repoFullName: {
+      type: String,
       required: true,
+      trim: true,
       index: true,
     },
     workflowName: {
@@ -42,13 +42,9 @@ const runSchema = new mongoose.Schema(
       default: null,
       index: true,
     },
-    attempt: {
+    runAttempt: {
       type: Number,
       default: 1,
-    },
-    runNumber: {
-      type: Number,
-      default: null,
     },
     htmlUrl: {
       type: String,
@@ -66,10 +62,15 @@ const runSchema = new mongoose.Schema(
       type: Number,
       default: null,
     },
+    // Tracks GitHub's updated_at timestamp so out-of-order older webhooks cannot overwrite newer state.
+    githubUpdatedAt: {
+      type: Date,
+      default: null,
+    },
   },
   { timestamps: true }
 );
 
-runSchema.index({ repo: 1, startedAt: -1 });
+runSchema.index({ repoFullName: 1, startedAt: -1 });
 
 module.exports = mongoose.model('Run', runSchema);

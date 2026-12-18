@@ -2,6 +2,10 @@ const mongoose = require('mongoose');
 
 const stepSchema = new mongoose.Schema(
   {
+    number: {
+      type: Number,
+      required: true,
+    },
     name: {
       type: String,
       required: true,
@@ -15,9 +19,13 @@ const stepSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
-    number: {
-      type: Number,
-      required: true,
+    startedAt: {
+      type: Date,
+      default: null,
+    },
+    completedAt: {
+      type: Date,
+      default: null,
     },
   },
   { _id: false }
@@ -30,22 +38,22 @@ const jobSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
-    // Nullable in case a workflow_job webhook arrives before its parent workflow_run.
-    run: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Run',
-      default: null,
-      index: true,
-    },
+    // Stored by numeric githubRunId instead of ObjectId ref so jobs can arrive before workflow_run.
     githubRunId: {
       type: Number,
       required: true,
       index: true,
     },
-    repo: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Repo',
+    repoFullName: {
+      type: String,
       required: true,
+      trim: true,
+      index: true,
+    },
+    workflowName: {
+      type: String,
+      default: null,
+      trim: true,
       index: true,
     },
     name: {
@@ -57,7 +65,18 @@ const jobSchema = new mongoose.Schema(
     commitSha: {
       type: String,
       default: null,
+      trim: true,
       index: true,
+    },
+    branch: {
+      type: String,
+      default: null,
+      trim: true,
+      index: true,
+    },
+    runAttempt: {
+      type: Number,
+      default: 1,
     },
     status: {
       type: String,
@@ -90,6 +109,6 @@ const jobSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-jobSchema.index({ repo: 1, name: 1, commitSha: 1 });
+jobSchema.index({ repoFullName: 1, name: 1, commitSha: 1 });
 
 module.exports = mongoose.model('Job', jobSchema);
