@@ -2,6 +2,10 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const webhookRoutes = require('./routes/webhookRoutes');
+const authRoutes = require('./routes/authRoutes');
+const badgeRoutes = require('./routes/badgeRoutes');
+const apiRoutes = require('./routes/apiRoutes');
+const requireAuth = require('./middleware/authMiddleware');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -24,11 +28,16 @@ app.use(
   })
 );
 
+// Public endpoints (health, HMAC-verified webhooks, SVG badge, login).
 app.get('/api/health', (_req, res) => {
   res.status(200).json({ status: 'ok' });
 });
-
 app.use('/api/webhooks', webhookRoutes);
+app.use('/api/badge', badgeRoutes);
+app.use('/api/auth', authRoutes);
+
+// All remaining /api/* endpoints require a valid JWT.
+app.use('/api', requireAuth, apiRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
