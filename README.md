@@ -218,9 +218,22 @@ Demo CI repo: https://github.com/tejaswanole/Pipe_Watch_Monitor50_demo (workflow
 
 ## Screenshots / Demo
 
-- *Placeholder: Add dashboard screenshot (`docs/screenshots/dashboard.png`)*
-- *Placeholder: Add flaky jobs & run detail screenshot (`docs/screenshots/run-detail.png`)*
-- *Placeholder: Add demo video link here*
+Live deployment: https://pipe-watch-monitor50.vercel.app/
+
+### Dashboard — Summary Cards, Charts & Insights
+![PipeWatch Dashboard](docs/screenshots/dashboard.png)
+
+### Dashboard — Flaky Jobs & Most Failing Steps
+![PipeWatch Flaky Jobs and Failing Steps](docs/screenshots/dashboard-tables.png)
+
+### Flaky Jobs View & Recent Execution Timeline
+![PipeWatch Flaky Jobs](docs/screenshots/flaky-jobs.png)
+
+### Workflow Runs Table
+![PipeWatch Runs](docs/screenshots/runs.png)
+
+### Pipeline Insights & Failure Hotspots
+![PipeWatch Insights](docs/screenshots/insights.png)
 
 ---
 
